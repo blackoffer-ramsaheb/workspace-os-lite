@@ -1,0 +1,9 @@
+# WorkspaceOS Lite - Dependencies
+# Lightweight stack for 8 GB RAM laptops
+
+streamlit==1.46.1
+requests==2.32.4
+pandas==2.3.1
+python-docx==1.2.0
+pypdf==5.7.0
+python-dotenv==1.1.1

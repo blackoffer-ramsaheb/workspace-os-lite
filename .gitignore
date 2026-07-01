@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+venv/
+ENV/
+env/
+
+# Databases & local logs
+data/workspace.db
+data/history.json
+data/settings.json
+*.log
+
+# Workspace files (user files)
+workspace/datasets/*
+workspace/documents/*
+workspace/notes/*
+workspace/reports/*
+workspace/temp/*
+!workspace/datasets/.gitkeep
+!workspace/documents/.gitkeep
+!workspace/notes/.gitkeep
+!workspace/reports/.gitkeep
+!workspace/temp/.gitkeep
+
+# IDEs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
