@@ -32,6 +32,17 @@ def sanitize_path(user_path: str, base_dir: Path) -> Path:
     # Strip leading slashes/backslashes so pathlib does not treat it as an absolute path
     # and discard the base directory.
     clean_user_path = user_path.lstrip("/\\")
+
+    # If the user path includes the workspace directory name as a prefix, strip it
+    # to avoid resolving to base_dir/workspace/... (e.g. workspace/workspace/datasets/...)
+    if clean_user_path.lower().startswith("workspace/"):
+        clean_user_path = clean_user_path[len("workspace/"):]
+    elif clean_user_path.lower().startswith("workspace\\"):
+        clean_user_path = clean_user_path[len("workspace\\"):]
+    elif clean_user_path.lower() == "workspace":
+        clean_user_path = "."
+
+    clean_user_path = clean_user_path.lstrip("/\\")
     target = (base / clean_user_path).resolve()
 
     if not str(target).startswith(str(base)):
