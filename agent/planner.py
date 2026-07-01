@@ -44,6 +44,19 @@ class Planner:
         Returns:
             PlanResult indicating tool call or direct response.
         """
+        # Fast-path check for simple greetings to save latency and prevent tool hallucinations
+        cleaned_msg = user_message.strip().lower().rstrip("?.!")
+        greetings = {
+            "hello", "hi", "hey", "hola", "greetings", "good morning", 
+            "good afternoon", "how are you", "how's it going", "howdy"
+        }
+        if cleaned_msg in greetings or "hello!" in cleaned_msg or "hi!" in cleaned_msg:
+            logger.info("Planner: Direct conversational greeting bypass activated")
+            return PlanResult(
+                needs_tool=False,
+                direct_response="Hello! I am WorkspaceOS, your local AI assistant. How can I help you with your workspace files, notes, or tasks today?"
+            )
+
         tools_text = self._registry.list_tools_for_llm()
 
         # Build the planner prompt

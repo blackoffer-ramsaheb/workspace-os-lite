@@ -28,7 +28,11 @@ def sanitize_path(user_path: str, base_dir: Path) -> Path:
         ValueError: If the path escapes base_dir.
     """
     base = base_dir.resolve()
-    target = (base / user_path).resolve()
+    
+    # Strip leading slashes/backslashes so pathlib does not treat it as an absolute path
+    # and discard the base directory.
+    clean_user_path = user_path.lstrip("/\\")
+    target = (base / clean_user_path).resolve()
 
     if not str(target).startswith(str(base)):
         logger.warning("Path traversal attempt blocked: %s", user_path)
